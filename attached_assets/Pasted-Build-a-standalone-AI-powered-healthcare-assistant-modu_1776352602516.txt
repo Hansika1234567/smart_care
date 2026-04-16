@@ -1,0 +1,189 @@
+Build a standalone AI-powered healthcare assistant module using:
+
+Frontend: React + Tailwind CSS
+Backend: Flask (Python)
+Database: SQLite
+
+This module must be independent and API-based so it can be integrated later with another project.
+
+-----------------------------------
+🧠 1. AI CHATBOT SYSTEM
+-----------------------------------
+Create an AI chatbot UI:
+
+Features:
+- Chat interface (like WhatsApp)
+- User can ask:
+  - Health tips
+  - Medication reminders
+  - Emergency help
+  - Government schemes
+
+Backend:
+- Create chatbot API:
+  POST /chat
+
+Logic:
+- Use simple rule-based + keyword-based responses
+- Example:
+  - “fever” → suggest hydration + doctor
+  - “emergency” → show ambulance + SOS steps
+  - “bp” → give BP advice
+
+-----------------------------------
+🌍 2. MULTI-LANGUAGE SUPPORT
+-----------------------------------
+Add language selector:
+- English
+- Hindi
+- Telugu
+
+Implementation:
+- Use translation dictionary (JSON)
+- Translate UI labels + chatbot responses
+
+-----------------------------------
+🏛️ 3. GOVERNMENT SCHEMES MODULE
+-----------------------------------
+Create a section:
+
+- List healthcare schemes:
+  - Ayushman Bharat
+  - State health schemes
+
+Each card:
+- Name
+- Description (simple language)
+- Eligibility
+- Benefits
+
+Add filter:
+- Age
+- Income (basic)
+
+-----------------------------------
+📊 4. HEALTH DASHBOARD (ADVANCED)
+-----------------------------------
+Create dashboard with charts:
+
+- Daily, Weekly, Monthly trends
+- Graphs for:
+  - Heart rate
+  - BP
+  - SpO2
+  - Glucose
+  - Temperature
+
+Use chart library (Recharts or Chart.js)
+
+-----------------------------------
+📁 5. HEALTH HISTORY
+-----------------------------------
+Store and display:
+
+- Abnormal events list
+- Alerts history
+- Medication adherence:
+  - Taken / Missed
+
+- Doctor visits:
+  - Date
+  - Doctor name
+  - Prescription notes
+
+-----------------------------------
+📄 6. DOWNLOAD REPORT
+-----------------------------------
+Add button:
+
+- Generate PDF report
+- Include:
+  - Patient data
+  - Graph summary
+  - Alerts history
+
+-----------------------------------
+🧠 7. AI INSIGHTS
+-----------------------------------
+Backend logic:
+
+- Analyze last 7 days data
+- Example outputs:
+  - “BP increasing trend”
+  - “Heart rate unstable”
+  - “Glucose consistently high”
+
+Create API:
+GET /insights
+
+-----------------------------------
+🚑 8. LIVE AMBULANCE TRACKING (SIMULATED)
+-----------------------------------
+Frontend:
+- Show map (use simple map or placeholder)
+
+Backend:
+- Simulate ambulance location:
+  - Random moving coordinates
+
+Display:
+- “Ambulance is 2 km away”
+- “ETA: 5 minutes”
+
+-----------------------------------
+🎙️ 9. VOICE ASSISTANT
+-----------------------------------
+Add voice input button:
+
+Use browser speech recognition API
+
+Commands:
+- “Call ambulance”
+- “Check my health”
+- “Remind medicine”
+
+Convert speech → text → process command
+
+-----------------------------------
+🧠 10. AI ANOMALY DETECTION
+-----------------------------------
+Create simple ML model OR rule-based:
+
+Input:
+- heart_rate, bp, spo2, glucose, temperature
+
+Output:
+- Normal / Risk / Critical
+
+-----------------------------------
+📡 11. APIs (IMPORTANT)
+-----------------------------------
+POST /chat
+GET /insights
+POST /health-data
+GET /history
+GET /schemes
+
+-----------------------------------
+🎨 12. UI DESIGN (VERY IMPORTANT)
+-----------------------------------
+- Modern healthcare UI
+- Cards with shadows
+- Icons for chatbot, ambulance, health
+- Sidebar navigation:
+  - Dashboard
+  - Chatbot
+  - Schemes
+  - Reports
+
+- Use medical images (free URLs)
+
+-----------------------------------
+🎯 FINAL REQUIREMENT
+-----------------------------------
+- Must run independently
+- Use dummy data where needed
+- Clean, real-world UI
+- Easy to integrate later via APIs
+
+Do NOT depend on external project code.

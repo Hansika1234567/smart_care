@@ -1,15 +1,24 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI Healthcare Assistant API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: chat
+    description: AI Chatbot
+  - name: healthData
+    description: Health metrics and history
+  - name: insights
+    description: AI Insights
+  - name: schemes
+    description: Government schemes
+  - name: ambulance
+    description: Ambulance tracking
 paths:
   /healthz:
     get:
@@ -24,6 +33,183 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /chat:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to the AI chatbot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+
+  /health-data:
+    post:
+      operationId: submitHealthData
+      tags: [healthData]
+      summary: Submit a health reading
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HealthDataInput"
+      responses:
+        "201":
+          description: Health data stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthDataRecord"
+    get:
+      operationId: getHealthData
+      tags: [healthData]
+      summary: Get health data records
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [daily, weekly, monthly]
+            default: weekly
+      responses:
+        "200":
+          description: Health data list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthDataList"
+
+  /history:
+    get:
+      operationId: getHistory
+      tags: [healthData]
+      summary: Get full health history
+      responses:
+        "200":
+          description: Full health history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthHistory"
+
+  /insights:
+    get:
+      operationId: getInsights
+      tags: [insights]
+      summary: Get AI health insights
+      responses:
+        "200":
+          description: AI-generated health insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightsResponse"
+
+  /schemes:
+    get:
+      operationId: getSchemes
+      tags: [schemes]
+      summary: Get government healthcare schemes
+      parameters:
+        - name: age
+          in: query
+          schema:
+            type: integer
+        - name: income
+          in: query
+          schema:
+            type: string
+            enum: [below_1l, 1l_5l, above_5l]
+      responses:
+        "200":
+          description: List of schemes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchemeList"
+
+  /ambulance:
+    get:
+      operationId: getAmbulanceStatus
+      tags: [ambulance]
+      summary: Get simulated ambulance location and ETA
+      responses:
+        "200":
+          description: Ambulance tracking info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AmbulanceStatus"
+
+  /anomaly:
+    post:
+      operationId: detectAnomaly
+      tags: [healthData]
+      summary: Detect anomaly in health readings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnomalyInput"
+      responses:
+        "200":
+          description: Anomaly detection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnomalyResult"
+
+  /medications:
+    get:
+      operationId: getMedications
+      tags: [healthData]
+      summary: Get medication adherence records
+      responses:
+        "200":
+          description: Medication list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MedicationList"
+
+  /doctor-visits:
+    get:
+      operationId: getDoctorVisits
+      tags: [healthData]
+      summary: Get doctor visit records
+      responses:
+        "200":
+          description: Doctor visits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DoctorVisitList"
+
+  /dashboard-summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [healthData]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +217,318 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+        language:
+          type: string
+          enum: [en, hi, te]
+          default: en
+      required: [message]
+
+    ChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+        category:
+          type: string
+        language:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+      required: [reply, category, language, suggestions]
+
+    HealthDataInput:
+      type: object
+      properties:
+        heart_rate:
+          type: number
+        systolic_bp:
+          type: number
+        diastolic_bp:
+          type: number
+        spo2:
+          type: number
+        glucose:
+          type: number
+        temperature:
+          type: number
+        timestamp:
+          type: string
+      required: [heart_rate, systolic_bp, diastolic_bp, spo2, glucose, temperature]
+
+    HealthDataRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        heart_rate:
+          type: number
+        systolic_bp:
+          type: number
+        diastolic_bp:
+          type: number
+        spo2:
+          type: number
+        glucose:
+          type: number
+        temperature:
+          type: number
+        status:
+          type: string
+          enum: [Normal, Risk, Critical]
+        timestamp:
+          type: string
+        created_at:
+          type: string
+      required: [id, heart_rate, systolic_bp, diastolic_bp, spo2, glucose, temperature, status, timestamp, created_at]
+
+    HealthDataList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HealthDataRecord"
+        period:
+          type: string
+      required: [data, period]
+
+    HealthHistory:
+      type: object
+      properties:
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlertRecord"
+        medications:
+          type: array
+          items:
+            $ref: "#/components/schemas/MedicationRecord"
+        doctor_visits:
+          type: array
+          items:
+            $ref: "#/components/schemas/DoctorVisit"
+      required: [alerts, medications, doctor_visits]
+
+    AlertRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        timestamp:
+          type: string
+      required: [id, type, message, severity, timestamp]
+
+    MedicationRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        dose:
+          type: string
+        time:
+          type: string
+        status:
+          type: string
+          enum: [taken, missed, upcoming]
+        date:
+          type: string
+      required: [id, name, dose, time, status, date]
+
+    MedicationList:
+      type: object
+      properties:
+        medications:
+          type: array
+          items:
+            $ref: "#/components/schemas/MedicationRecord"
+      required: [medications]
+
+    DoctorVisit:
+      type: object
+      properties:
+        id:
+          type: integer
+        doctor_name:
+          type: string
+        specialty:
+          type: string
+        date:
+          type: string
+        notes:
+          type: string
+        prescription:
+          type: string
+      required: [id, doctor_name, specialty, date, notes, prescription]
+
+    DoctorVisitList:
+      type: object
+      properties:
+        visits:
+          type: array
+          items:
+            $ref: "#/components/schemas/DoctorVisit"
+      required: [visits]
+
+    InsightsResponse:
+      type: object
+      properties:
+        insights:
+          type: array
+          items:
+            $ref: "#/components/schemas/Insight"
+        generated_at:
+          type: string
+        period_days:
+          type: integer
+      required: [insights, generated_at, period_days]
+
+    Insight:
+      type: object
+      properties:
+        metric:
+          type: string
+        trend:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [info, warning, critical]
+        recommendation:
+          type: string
+      required: [metric, trend, message, severity, recommendation]
+
+    SchemeList:
+      type: object
+      properties:
+        schemes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Scheme"
+        total:
+          type: integer
+      required: [schemes, total]
+
+    Scheme:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        eligibility:
+          type: string
+        benefits:
+          type: string
+        category:
+          type: string
+        min_age:
+          type: integer
+        max_age:
+          type: integer
+        income_category:
+          type: string
+        apply_link:
+          type: string
+      required: [id, name, description, eligibility, benefits, category, min_age, max_age, income_category, apply_link]
+
+    AmbulanceStatus:
+      type: object
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+        distance_km:
+          type: number
+        eta_minutes:
+          type: integer
+        driver_name:
+          type: string
+        vehicle_number:
+          type: string
+        status:
+          type: string
+      required: [lat, lng, distance_km, eta_minutes, driver_name, vehicle_number, status]
+
+    AnomalyInput:
+      type: object
+      properties:
+        heart_rate:
+          type: number
+        systolic_bp:
+          type: number
+        diastolic_bp:
+          type: number
+        spo2:
+          type: number
+        glucose:
+          type: number
+        temperature:
+          type: number
+      required: [heart_rate, systolic_bp, diastolic_bp, spo2, glucose, temperature]
+
+    AnomalyResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [Normal, Risk, Critical]
+        flags:
+          type: array
+          items:
+            type: string
+        score:
+          type: number
+        recommendations:
+          type: array
+          items:
+            type: string
+      required: [status, flags, score, recommendations]
+
+    DashboardSummary:
+      type: object
+      properties:
+        avg_heart_rate:
+          type: number
+        avg_systolic_bp:
+          type: number
+        avg_diastolic_bp:
+          type: number
+        avg_spo2:
+          type: number
+        avg_glucose:
+          type: number
+        avg_temperature:
+          type: number
+        total_readings:
+          type: integer
+        critical_alerts:
+          type: integer
+        medications_taken:
+          type: integer
+        medications_missed:
+          type: integer
+        last_updated:
+          type: string
+      required: [avg_heart_rate, avg_systolic_bp, avg_diastolic_bp, avg_spo2, avg_glucose, avg_temperature, total_readings, critical_alerts, medications_taken, medications_missed, last_updated]
