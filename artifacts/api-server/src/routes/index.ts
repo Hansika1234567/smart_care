@@ -5,6 +5,8 @@ import healthDataRouter from "./health_data";
 import insightsRouter from "./insights";
 import schemesRouter from "./schemes";
 import ambulanceRouter from "./ambulance";
+import emergencyRouter from "./emergency";
+import bloodRouter from "./blood";
 
 const router: IRouter = Router();
 
@@ -14,5 +16,7 @@ router.use(healthDataRouter);
 router.use(insightsRouter);
 router.use(schemesRouter);
 router.use(ambulanceRouter);
+router.use(emergencyRouter);
+router.use(bloodRouter);
 
 export default router;

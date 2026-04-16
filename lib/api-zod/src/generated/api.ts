@@ -219,6 +219,109 @@ export const GetDoctorVisitsResponse = zod.object({
 });
 
 /**
+ * @summary Share emergency location
+ */
+export const ShareLocationBody = zod.object({
+  latitude: zod.number(),
+  longitude: zod.number(),
+  address: zod.string().optional(),
+  shared_with: zod.string().optional(),
+});
+
+/**
+ * @summary Get emergency contacts
+ */
+export const GetEmergencyContactsResponse = zod.object({
+  contacts: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      phone: zod.string(),
+      relation: zod.string(),
+      notify_on_emergency: zod.string(),
+      created_at: zod.string(),
+    }),
+  ),
+});
+
+/**
+ * @summary Add an emergency contact
+ */
+export const AddEmergencyContactBody = zod.object({
+  name: zod.string(),
+  phone: zod.string(),
+  relation: zod.string().optional(),
+  notify_on_emergency: zod.string().optional(),
+});
+
+/**
+ * @summary Delete an emergency contact
+ */
+export const DeleteEmergencyContactParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteEmergencyContactResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
+ * @summary Create a blood donation request
+ */
+export const CreateBloodRequestBody = zod.object({
+  blood_group: zod.string(),
+  patient_name: zod.string(),
+  hospital: zod.string(),
+  location: zod.string(),
+  contact: zod.string(),
+  urgency: zod.string().optional(),
+});
+
+/**
+ * @summary Get open blood requests
+ */
+export const GetBloodRequestsResponse = zod.object({
+  requests: zod.array(
+    zod.object({
+      id: zod.number(),
+      blood_group: zod.string(),
+      patient_name: zod.string(),
+      hospital: zod.string(),
+      location: zod.string(),
+      contact: zod.string(),
+      urgency: zod.string(),
+      status: zod.string(),
+      created_at: zod.string(),
+    }),
+  ),
+  total: zod.number(),
+});
+
+/**
+ * @summary Get list of blood donors
+ */
+export const GetDonorsQueryParams = zod.object({
+  blood_group: zod.coerce.string().optional(),
+});
+
+export const GetDonorsResponse = zod.object({
+  donors: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      blood_group: zod.string(),
+      location: zod.string(),
+      distance_km: zod.number(),
+      phone: zod.string(),
+      last_donated: zod.string(),
+      available: zod.boolean(),
+    }),
+  ),
+  total: zod.number(),
+});
+
+/**
  * @summary Get dashboard summary stats
  */
 export const GetDashboardSummaryResponse = zod.object({

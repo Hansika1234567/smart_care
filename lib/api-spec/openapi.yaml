@@ -197,6 +197,122 @@ paths:
               schema:
                 $ref: "#/components/schemas/DoctorVisitList"
 
+  /share-location:
+    post:
+      operationId: shareLocation
+      tags: [emergency]
+      summary: Share emergency location
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShareLocationRequest"
+      responses:
+        "201":
+          description: Location shared
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareLocationResponse"
+
+  /emergency-contacts:
+    get:
+      operationId: getEmergencyContacts
+      tags: [emergency]
+      summary: Get emergency contacts
+      responses:
+        "200":
+          description: List of emergency contacts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyContactList"
+    post:
+      operationId: addEmergencyContact
+      tags: [emergency]
+      summary: Add an emergency contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmergencyContactInput"
+      responses:
+        "201":
+          description: Contact added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyContactRecord"
+
+  /emergency-contacts/{id}:
+    delete:
+      operationId: deleteEmergencyContact
+      tags: [emergency]
+      summary: Delete an emergency contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contact deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+
+  /blood-request:
+    post:
+      operationId: createBloodRequest
+      tags: [blood]
+      summary: Create a blood donation request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BloodRequestInput"
+      responses:
+        "201":
+          description: Blood request created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodRequestRecord"
+    get:
+      operationId: getBloodRequests
+      tags: [blood]
+      summary: Get open blood requests
+      responses:
+        "200":
+          description: Blood requests list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodRequestList"
+
+  /donors:
+    get:
+      operationId: getDonors
+      tags: [blood]
+      summary: Get list of blood donors
+      parameters:
+        - name: blood_group
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Donors list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonorList"
+
   /dashboard-summary:
     get:
       operationId: getDashboardSummary
@@ -505,6 +621,169 @@ components:
           items:
             type: string
       required: [status, flags, score, recommendations]
+
+    ShareLocationRequest:
+      type: object
+      properties:
+        latitude:
+          type: number
+        longitude:
+          type: number
+        address:
+          type: string
+        shared_with:
+          type: string
+      required: [latitude, longitude]
+
+    ShareLocationResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        latitude:
+          type: number
+        longitude:
+          type: number
+        address:
+          type: string
+        shared_with:
+          type: string
+        timestamp:
+          type: string
+        message:
+          type: string
+      required: [id, latitude, longitude, address, shared_with, timestamp, message]
+
+    EmergencyContactInput:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        relation:
+          type: string
+        notify_on_emergency:
+          type: string
+      required: [name, phone]
+
+    EmergencyContactRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        relation:
+          type: string
+        notify_on_emergency:
+          type: string
+        created_at:
+          type: string
+      required: [id, name, phone, relation, notify_on_emergency, created_at]
+
+    EmergencyContactList:
+      type: object
+      properties:
+        contacts:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmergencyContactRecord"
+      required: [contacts]
+
+    DeleteResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required: [success, message]
+
+    BloodRequestInput:
+      type: object
+      properties:
+        blood_group:
+          type: string
+        patient_name:
+          type: string
+        hospital:
+          type: string
+        location:
+          type: string
+        contact:
+          type: string
+        urgency:
+          type: string
+      required: [blood_group, patient_name, hospital, location, contact]
+
+    BloodRequestRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        blood_group:
+          type: string
+        patient_name:
+          type: string
+        hospital:
+          type: string
+        location:
+          type: string
+        contact:
+          type: string
+        urgency:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+      required: [id, blood_group, patient_name, hospital, location, contact, urgency, status, created_at]
+
+    BloodRequestList:
+      type: object
+      properties:
+        requests:
+          type: array
+          items:
+            $ref: "#/components/schemas/BloodRequestRecord"
+        total:
+          type: integer
+      required: [requests, total]
+
+    Donor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        blood_group:
+          type: string
+        location:
+          type: string
+        distance_km:
+          type: number
+        phone:
+          type: string
+        last_donated:
+          type: string
+        available:
+          type: boolean
+      required: [id, name, blood_group, location, distance_km, phone, last_donated, available]
+
+    DonorList:
+      type: object
+      properties:
+        donors:
+          type: array
+          items:
+            $ref: "#/components/schemas/Donor"
+        total:
+          type: integer
+      required: [donors, total]
 
     DashboardSummary:
       type: object

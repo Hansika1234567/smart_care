@@ -202,6 +202,90 @@ export interface AnomalyResult {
   recommendations: string[];
 }
 
+export interface ShareLocationRequest {
+  latitude: number;
+  longitude: number;
+  address?: string;
+  shared_with?: string;
+}
+
+export interface ShareLocationResponse {
+  id: number;
+  latitude: number;
+  longitude: number;
+  address: string;
+  shared_with: string;
+  timestamp: string;
+  message: string;
+}
+
+export interface EmergencyContactInput {
+  name: string;
+  phone: string;
+  relation?: string;
+  notify_on_emergency?: string;
+}
+
+export interface EmergencyContactRecord {
+  id: number;
+  name: string;
+  phone: string;
+  relation: string;
+  notify_on_emergency: string;
+  created_at: string;
+}
+
+export interface EmergencyContactList {
+  contacts: EmergencyContactRecord[];
+}
+
+export interface DeleteResult {
+  success: boolean;
+  message: string;
+}
+
+export interface BloodRequestInput {
+  blood_group: string;
+  patient_name: string;
+  hospital: string;
+  location: string;
+  contact: string;
+  urgency?: string;
+}
+
+export interface BloodRequestRecord {
+  id: number;
+  blood_group: string;
+  patient_name: string;
+  hospital: string;
+  location: string;
+  contact: string;
+  urgency: string;
+  status: string;
+  created_at: string;
+}
+
+export interface BloodRequestList {
+  requests: BloodRequestRecord[];
+  total: number;
+}
+
+export interface Donor {
+  id: number;
+  name: string;
+  blood_group: string;
+  location: string;
+  distance_km: number;
+  phone: string;
+  last_donated: string;
+  available: boolean;
+}
+
+export interface DonorList {
+  donors: Donor[];
+  total: number;
+}
+
 export interface DashboardSummary {
   avg_heart_rate: number;
   avg_systolic_bp: number;
@@ -242,3 +326,7 @@ export const GetSchemesIncome = {
   "1l_5l": "1l_5l",
   above_5l: "above_5l",
 } as const;
+
+export type GetDonorsParams = {
+  blood_group?: string;
+};

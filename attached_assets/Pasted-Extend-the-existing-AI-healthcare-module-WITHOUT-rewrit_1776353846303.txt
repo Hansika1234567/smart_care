@@ -1,0 +1,121 @@
+Extend the existing AI healthcare module WITHOUT rewriting existing code.
+
+Add the following new features as separate components and APIs. Keep everything modular and reusable.
+
+-----------------------------------
+📍 1. LIVE LOCATION SHARING (EMERGENCY)
+-----------------------------------
+When emergency is triggered:
+
+Frontend:
+- Add "Share Location" button
+- Use browser Geolocation API to get latitude & longitude
+
+Backend:
+- API: POST /share-location
+- Store location with timestamp
+
+Display:
+- Show current location on simple map or coordinates
+- Simulate sending location to:
+  - Caretaker
+  - Nearby contacts
+
+-----------------------------------
+🌍 2. ACCESSIBILITY FEATURES (VERY IMPORTANT)
+-----------------------------------
+Improve UI for elderly and non-educated users:
+
+- Add multi-language toggle (reuse existing system)
+- Add voice navigation for:
+  - “Open dashboard”
+  - “Call ambulance”
+  - “Show hospitals”
+
+- UI Changes:
+  - Large buttons
+  - Minimal text
+  - Icon-based navigation:
+    - 🚑 Emergency
+    - 🏥 Hospitals
+    - 💊 Medicines
+    - 🤖 Chatbot
+
+- Add “Accessibility Mode” toggle:
+  - Bigger fonts
+  - High contrast colors
+
+-----------------------------------
+🩸 3. BLOOD DONATION SYSTEM
+-----------------------------------
+Create new section:
+
+Frontend:
+- Blood Request Form:
+  - Blood group
+  - Location
+  - Contact number
+
+- Donor List:
+  - Name
+  - Blood group
+  - Distance (static)
+  - Contact button
+
+Backend:
+- API:
+  POST /blood-request
+  GET /donors
+
+Use dummy/static data for now.
+
+-----------------------------------
+👥 4. COMMUNITY SUPPORT SYSTEM
+-----------------------------------
+Add “Emergency Contacts” feature:
+
+- User can save:
+  - Neighbor name
+  - Phone number
+
+- Display list in emergency panel
+- Add quick-call buttons
+
+-----------------------------------
+🚨 5. ENHANCED EMERGENCY SYSTEM
+-----------------------------------
+Extend existing emergency feature:
+
+When emergency triggered:
+- Show popup:
+  “Emergency Detected”
+
+Actions:
+- Call ambulance (simulate)
+- Share location
+- Notify contacts
+- Show nearest hospital
+
+-----------------------------------
+📡 6. INTEGRATION READY DESIGN
+-----------------------------------
+IMPORTANT:
+- Do NOT break existing APIs
+- Add new APIs separately
+- Keep code modular
+
+-----------------------------------
+🎨 7. UI IMPROVEMENTS
+-----------------------------------
+- Add icons everywhere
+- Use medical images (free URLs)
+- Cards with shadows and rounded corners
+- Clean spacing
+
+-----------------------------------
+🎯 FINAL REQUIREMENT
+-----------------------------------
+- Do NOT rewrite existing module
+- Only extend features
+- Use dummy data where needed
+- Ensure app runs without errors

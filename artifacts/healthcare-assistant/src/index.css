@@ -225,6 +225,37 @@
   }
 }
 
+/* Accessibility Mode — larger fonts, higher contrast */
+.accessibility-mode body,
+.accessibility-mode {
+  font-size: 18px !important;
+  line-height: 1.7 !important;
+}
+
+.accessibility-mode h1 { font-size: 2.2rem !important; }
+.accessibility-mode h2 { font-size: 1.8rem !important; }
+.accessibility-mode h3 { font-size: 1.5rem !important; }
+.accessibility-mode p, .accessibility-mode span, .accessibility-mode label { font-size: 1.05rem !important; }
+
+.accessibility-mode button,
+.accessibility-mode [role="button"],
+.accessibility-mode a.button {
+  min-height: 52px !important;
+  font-size: 1.05rem !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+}
+
+.accessibility-mode input,
+.accessibility-mode select,
+.accessibility-mode textarea {
+  min-height: 48px !important;
+  font-size: 1.05rem !important;
+}
+
+.accessibility-mode .text-xs { font-size: 0.875rem !important; }
+.accessibility-mode .text-sm { font-size: 1rem !important; }
+
 /**
  * Using the elevate system.
  * Automatic contrast adjustment.

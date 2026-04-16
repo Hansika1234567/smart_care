@@ -7,6 +7,8 @@ import Schemes from "./pages/Schemes";
 import Ambulance from "./pages/Ambulance";
 import Insights from "./pages/Insights";
 import Report from "./pages/Report";
+import Emergency from "./pages/Emergency";
+import BloodDonation from "./pages/BloodDonation";
 import NotFound from "./pages/not-found";
 
 export function AppRouter() {
@@ -20,6 +22,8 @@ export function AppRouter() {
         <Route path="/ambulance" component={Ambulance} />
         <Route path="/insights" component={Insights} />
         <Route path="/report" component={Report} />
+        <Route path="/emergency" component={Emergency} />
+        <Route path="/blood-donation" component={BloodDonation} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

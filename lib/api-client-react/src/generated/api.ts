@@ -20,10 +20,19 @@ import type {
   AmbulanceStatus,
   AnomalyInput,
   AnomalyResult,
+  BloodRequestInput,
+  BloodRequestList,
+  BloodRequestRecord,
   ChatRequest,
   ChatResponse,
   DashboardSummary,
+  DeleteResult,
   DoctorVisitList,
+  DonorList,
+  EmergencyContactInput,
+  EmergencyContactList,
+  EmergencyContactRecord,
+  GetDonorsParams,
   GetHealthDataParams,
   GetSchemesParams,
   HealthDataInput,
@@ -34,6 +43,8 @@ import type {
   InsightsResponse,
   MedicationList,
   SchemeList,
+  ShareLocationRequest,
+  ShareLocationResponse,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -934,6 +945,592 @@ export function useGetDoctorVisits<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetDoctorVisitsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Share emergency location
+ */
+export const getShareLocationUrl = () => {
+  return `/api/share-location`;
+};
+
+export const shareLocation = async (
+  shareLocationRequest: ShareLocationRequest,
+  options?: RequestInit,
+): Promise<ShareLocationResponse> => {
+  return customFetch<ShareLocationResponse>(getShareLocationUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(shareLocationRequest),
+  });
+};
+
+export const getShareLocationMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof shareLocation>>,
+    TError,
+    { data: BodyType<ShareLocationRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof shareLocation>>,
+  TError,
+  { data: BodyType<ShareLocationRequest> },
+  TContext
+> => {
+  const mutationKey = ["shareLocation"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof shareLocation>>,
+    { data: BodyType<ShareLocationRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return shareLocation(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ShareLocationMutationResult = NonNullable<
+  Awaited<ReturnType<typeof shareLocation>>
+>;
+export type ShareLocationMutationBody = BodyType<ShareLocationRequest>;
+export type ShareLocationMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Share emergency location
+ */
+export const useShareLocation = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof shareLocation>>,
+    TError,
+    { data: BodyType<ShareLocationRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof shareLocation>>,
+  TError,
+  { data: BodyType<ShareLocationRequest> },
+  TContext
+> => {
+  return useMutation(getShareLocationMutationOptions(options));
+};
+
+/**
+ * @summary Get emergency contacts
+ */
+export const getGetEmergencyContactsUrl = () => {
+  return `/api/emergency-contacts`;
+};
+
+export const getEmergencyContacts = async (
+  options?: RequestInit,
+): Promise<EmergencyContactList> => {
+  return customFetch<EmergencyContactList>(getGetEmergencyContactsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetEmergencyContactsQueryKey = () => {
+  return [`/api/emergency-contacts`] as const;
+};
+
+export const getGetEmergencyContactsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getEmergencyContacts>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getEmergencyContacts>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetEmergencyContactsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getEmergencyContacts>>
+  > = ({ signal }) => getEmergencyContacts({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getEmergencyContacts>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetEmergencyContactsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getEmergencyContacts>>
+>;
+export type GetEmergencyContactsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get emergency contacts
+ */
+
+export function useGetEmergencyContacts<
+  TData = Awaited<ReturnType<typeof getEmergencyContacts>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getEmergencyContacts>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetEmergencyContactsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Add an emergency contact
+ */
+export const getAddEmergencyContactUrl = () => {
+  return `/api/emergency-contacts`;
+};
+
+export const addEmergencyContact = async (
+  emergencyContactInput: EmergencyContactInput,
+  options?: RequestInit,
+): Promise<EmergencyContactRecord> => {
+  return customFetch<EmergencyContactRecord>(getAddEmergencyContactUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(emergencyContactInput),
+  });
+};
+
+export const getAddEmergencyContactMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof addEmergencyContact>>,
+    TError,
+    { data: BodyType<EmergencyContactInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof addEmergencyContact>>,
+  TError,
+  { data: BodyType<EmergencyContactInput> },
+  TContext
+> => {
+  const mutationKey = ["addEmergencyContact"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof addEmergencyContact>>,
+    { data: BodyType<EmergencyContactInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return addEmergencyContact(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AddEmergencyContactMutationResult = NonNullable<
+  Awaited<ReturnType<typeof addEmergencyContact>>
+>;
+export type AddEmergencyContactMutationBody = BodyType<EmergencyContactInput>;
+export type AddEmergencyContactMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Add an emergency contact
+ */
+export const useAddEmergencyContact = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof addEmergencyContact>>,
+    TError,
+    { data: BodyType<EmergencyContactInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof addEmergencyContact>>,
+  TError,
+  { data: BodyType<EmergencyContactInput> },
+  TContext
+> => {
+  return useMutation(getAddEmergencyContactMutationOptions(options));
+};
+
+/**
+ * @summary Delete an emergency contact
+ */
+export const getDeleteEmergencyContactUrl = (id: number) => {
+  return `/api/emergency-contacts/${id}`;
+};
+
+export const deleteEmergencyContact = async (
+  id: number,
+  options?: RequestInit,
+): Promise<DeleteResult> => {
+  return customFetch<DeleteResult>(getDeleteEmergencyContactUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteEmergencyContactMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteEmergencyContact>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteEmergencyContact>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteEmergencyContact"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteEmergencyContact>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteEmergencyContact(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteEmergencyContactMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteEmergencyContact>>
+>;
+
+export type DeleteEmergencyContactMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Delete an emergency contact
+ */
+export const useDeleteEmergencyContact = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteEmergencyContact>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteEmergencyContact>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteEmergencyContactMutationOptions(options));
+};
+
+/**
+ * @summary Create a blood donation request
+ */
+export const getCreateBloodRequestUrl = () => {
+  return `/api/blood-request`;
+};
+
+export const createBloodRequest = async (
+  bloodRequestInput: BloodRequestInput,
+  options?: RequestInit,
+): Promise<BloodRequestRecord> => {
+  return customFetch<BloodRequestRecord>(getCreateBloodRequestUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(bloodRequestInput),
+  });
+};
+
+export const getCreateBloodRequestMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createBloodRequest>>,
+    TError,
+    { data: BodyType<BloodRequestInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createBloodRequest>>,
+  TError,
+  { data: BodyType<BloodRequestInput> },
+  TContext
+> => {
+  const mutationKey = ["createBloodRequest"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createBloodRequest>>,
+    { data: BodyType<BloodRequestInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createBloodRequest(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateBloodRequestMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createBloodRequest>>
+>;
+export type CreateBloodRequestMutationBody = BodyType<BloodRequestInput>;
+export type CreateBloodRequestMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Create a blood donation request
+ */
+export const useCreateBloodRequest = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createBloodRequest>>,
+    TError,
+    { data: BodyType<BloodRequestInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createBloodRequest>>,
+  TError,
+  { data: BodyType<BloodRequestInput> },
+  TContext
+> => {
+  return useMutation(getCreateBloodRequestMutationOptions(options));
+};
+
+/**
+ * @summary Get open blood requests
+ */
+export const getGetBloodRequestsUrl = () => {
+  return `/api/blood-request`;
+};
+
+export const getBloodRequests = async (
+  options?: RequestInit,
+): Promise<BloodRequestList> => {
+  return customFetch<BloodRequestList>(getGetBloodRequestsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetBloodRequestsQueryKey = () => {
+  return [`/api/blood-request`] as const;
+};
+
+export const getGetBloodRequestsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getBloodRequests>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getBloodRequests>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetBloodRequestsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getBloodRequests>>
+  > = ({ signal }) => getBloodRequests({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getBloodRequests>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetBloodRequestsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getBloodRequests>>
+>;
+export type GetBloodRequestsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get open blood requests
+ */
+
+export function useGetBloodRequests<
+  TData = Awaited<ReturnType<typeof getBloodRequests>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getBloodRequests>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetBloodRequestsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get list of blood donors
+ */
+export const getGetDonorsUrl = (params?: GetDonorsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/donors?${stringifiedParams}`
+    : `/api/donors`;
+};
+
+export const getDonors = async (
+  params?: GetDonorsParams,
+  options?: RequestInit,
+): Promise<DonorList> => {
+  return customFetch<DonorList>(getGetDonorsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetDonorsQueryKey = (params?: GetDonorsParams) => {
+  return [`/api/donors`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetDonorsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getDonors>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetDonorsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getDonors>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetDonorsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getDonors>>> = ({
+    signal,
+  }) => getDonors(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getDonors>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetDonorsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getDonors>>
+>;
+export type GetDonorsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get list of blood donors
+ */
+
+export function useGetDonors<
+  TData = Awaited<ReturnType<typeof getDonors>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: GetDonorsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getDonors>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetDonorsQueryOptions(params, options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;
