@@ -86,10 +86,10 @@ export default function Dashboard() {
     setIsLogOpen(false);
   };
 
-  const chartData = healthData?.data.map(d => ({
+  const chartData = (healthData?.data?.map(d => ({
     ...d,
     dateFormatted: format(new Date(d.timestamp), "MMM dd")
-  })).reverse() || [];
+  })) ?? []).reverse();
 
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
